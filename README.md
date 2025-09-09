@@ -1,3 +1,3 @@
-# Welcome to ecco app
+# Welcome to Shoe shop application
 
 Eccomerse application using react-native
