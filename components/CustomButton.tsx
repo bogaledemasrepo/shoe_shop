@@ -25,6 +25,7 @@ const CustomButton = ({ label, isLoading, onSubmit }: Props) => {
         borderRadius: 8,
         backgroundColor: "#222222a4",
       }}
+      onPress={onSubmit}
     >
       {isLoading ? (
         <ActivityIndicator color={"#fff"} size={24} />

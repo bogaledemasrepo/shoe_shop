@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "ecco_app",
-    "slug": "ecco_app",
+    "name": "shoe_shop",
+    "slug": "shoe_shop",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "ecco_app",
+    "scheme": "shoe_shop",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {

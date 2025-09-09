@@ -44,7 +44,7 @@ const SignUp = () => {
         label="Password"
         icon="lock"
       />
-      <CustomButton label="Register" isLoading={true} onSubmit={() => {}} />
+      <CustomButton label="Register" isLoading={false} onSubmit={() => {}} />
       <Link href={"/auth/signIn"} asChild>
         <Text style={styles.paragraph}>
           I have already un account go to{" "}

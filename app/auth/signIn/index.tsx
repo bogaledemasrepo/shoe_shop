@@ -1,10 +1,11 @@
 import { StyleSheet, Text, View } from "react-native";
 import React, { useState } from "react";
-import { Link } from "expo-router";
+import { Link, useRouter } from "expo-router";
 import CustomInput from "@/components/CustomInput";
 import CustomButton from "@/components/CustomButton";
 
 const SignIn = () => {
+  const router = useRouter();
   const [form, setForm] = useState({
     email: "",
     password: "",
@@ -13,7 +14,9 @@ const SignIn = () => {
     email: "",
     password: "",
   });
-  const handleSubmit = () => {};
+  const handleSubmit = () => {
+    router.navigate("/main");
+  };
   return (
     <View style={styles.container}>
       <CustomInput
