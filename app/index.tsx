@@ -1,56 +1,80 @@
-import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
-import React from "react";
-import { Link } from "expo-router";
+import CustomButton from '@/components/CustomButton';
+import { CustomeSubTitle, CustomeTitle } from '@/components/Typography';
+import { router } from 'expo-router';
+import React from 'react';
+import { View, Text, Image, StyleSheet, ScrollView } from 'react-native';
 
-const Home = () => {
+interface HomeScreenProps {
+  navigation: any; 
+}
+
+const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
+  const handleGetStarted = () => {
+    router.navigate("/auth/signIn"); 
+  };
+
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Shoe Shop</Text>
-      <Text style={styles.discription}>
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Nesciunt vitae
-        enim incidunt quod nostrum ipsum assumenda repudiandae est accusamus
-        laborum aliquam quibusdam .
-      </Text>
-      <Link href={"/auth/signIn"} asChild>
-        <TouchableOpacity style={styles.btn}>
-          <Text style={{ fontSize: 18, color: "#fff", paddingHorizontal: 16 }}>
-            Get Started
-          </Text>
-        </TouchableOpacity>
-      </Link>
+     
+      <View style={styles.imageContainer}>
+        <Image
+          source={require('@/assets/images/heroimage.png')}
+          style={styles.shoeImage}
+          resizeMode="cover"
+        />
+      </View>
+      <View>
+
+        <View style={{margin:16}}>
+          <CustomeTitle title="Welcome to Shoe Haven" />
+          <CustomeSubTitle subtitle="Discover Your Perfect Pair" />
+                  <Text style={[styles.content]}>
+          {"Explore our curated collection of stylish and comfortable shoes for every occasion. Step into quality and fashion today!"}
+        </Text>
+        </View>
+      <CustomButton
+        title="Get Started"
+        onPress={handleGetStarted}
+        style={styles.button}
+        />
+        </View>
     </View>
   );
 };
 
-export default Home;
-
 const styles = StyleSheet.create({
+  
   container: {
-    width: "100%",
-    height: "100%",
-    alignItems: "center",
-    justifyContent: "center",
-    padding: 8,
-    backgroundColor: "#2222228f",
+    flex: 1,
+    backgroundColor: '#F9FAFB',
+    width:"100%",
+    position:"relative"
   },
-  title: {
-    fontSize: 24,
-    fontWeight: "bold",
-    color: "#f8b82fff",
-    textDecorationLine: "underline",
+  imageContainer: {
+    width:"100%",
+    height:"50%",
+    alignItems: 'center',
+    marginVertical: 16,
   },
-  discription: {
-    textAlign: "justify",
-    margin: 16,
-    color: "#fff",
-    fontSize: 16,
+  shoeImage: {
+    flex:1,
+    objectFit:"contain"
   },
-  btn: {
-    padding: 8,
-    borderWidth: 2,
-    borderColor: "#c99321ff",
-    marginVertical: 8,
-    borderRadius: 8,
-    backgroundColor: "#222222a4",
+  card: {
+    marginHorizontal: 16,
+    marginBottom: 16,
   },
+  button: {
+    marginHorizontal: 16,
+    marginBottom: 24,
+  },
+    content: {
+    fontSize: 14,
+    color: '#374151',
+    lineHeight: 20,
+    marginBottom: 8,
+  },
+  
 });
+
+export default HomeScreen;

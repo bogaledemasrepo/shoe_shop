@@ -1,32 +1,24 @@
-import { StyleSheet, Text, View } from "react-native";
-import React from "react";
-import { Tabs } from "expo-router";
+import { StyleSheet} from "react-native";
+import React, { useEffect } from "react";
+import { router, Tabs } from "expo-router";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
+import { useAuth } from "@/hooks/useAuth";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { CartProvider } from "@/hooks/useCart";
+
 
 const MainLayout = () => {
+  const { user } = useAuth();
+  
+    
+  useEffect(() => {
+    if (user==null) {
+      router.replace('/auth/signIn');
+    }
+  }, [user]);
   return (
     <>
-      <View
-        style={{
-          width: "100%",
-          height: 48,
-          backgroundColor: "#ccc",
-          alignItems: "center",
-          justifyContent: "center",
-        }}
-      >
-        <Text
-          style={{
-            fontWeight: "900",
-            fontSize: 24,
-            color: "#c49107ff",
-            textDecorationStyle: "solid",
-            textDecorationLine: "underline",
-          }}
-        >
-          Shoe Shop
-        </Text>
-      </View>
+    <CartProvider>
       <Tabs
         screenOptions={{
           headerShown: false,
@@ -38,7 +30,7 @@ const MainLayout = () => {
         }}
       >
         <Tabs.Screen
-          name={"index"}
+          name={"shoes"}
           options={{
             tabBarIcon: ({ color }) => (
               <MaterialCommunityIcons name="home" size={24} color={color} />
@@ -47,7 +39,7 @@ const MainLayout = () => {
         />
 
         <Tabs.Screen
-          name="cart/index"
+          name="cart"
           options={{
             tabBarIcon: ({ color }) => (
               <MaterialCommunityIcons name="cart" size={24} color={color} />
@@ -55,7 +47,7 @@ const MainLayout = () => {
           }}
         />
         <Tabs.Screen
-          name="orders/index"
+          name="orders"
           options={{
             tabBarIcon: ({ color }) => (
               <MaterialCommunityIcons name="shopping" size={24} color={color} />
@@ -71,6 +63,7 @@ const MainLayout = () => {
           }}
         />
       </Tabs>
+      </CartProvider>
     </>
   );
 };

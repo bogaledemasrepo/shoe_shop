@@ -1,8 +1,17 @@
-import { StyleSheet } from "react-native";
-import React from "react";
-import { Stack } from "expo-router";
+import { StyleSheet } from 'react-native';
+import React, { useEffect } from 'react';
+import { Stack, router } from 'expo-router';
+import { useAuth } from '@/hooks/useAuth';
 
 const AuthLayout = () => {
+  const { user } = useAuth();
+
+  useEffect(() => {
+    if (user!=null) {
+      router.replace('/main/shoes');
+    }
+  }, [user]);
+
   return (
     <Stack screenOptions={{ headerShown: false }}>
       <Stack.Screen name="signIn/index" />

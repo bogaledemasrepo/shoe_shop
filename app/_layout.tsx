@@ -2,9 +2,11 @@ import { StatusBar, StyleSheet } from "react-native";
 import React from "react";
 import { Stack } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { AuthProvider } from "@/hooks/useAuth";
 
 const RootLayout = () => {
   return (
+    <AuthProvider>
     <SafeAreaView style={styles.bg}>
       <Stack screenOptions={{ headerShown: false }}>
         <Stack.Screen name="index" />
@@ -13,6 +15,7 @@ const RootLayout = () => {
       </Stack>
       <StatusBar backgroundColor={"black"} />
     </SafeAreaView>
+    </AuthProvider>
   );
 };
 
