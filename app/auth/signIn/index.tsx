@@ -101,7 +101,7 @@ export default function Login(){
         <View style={{marginVertical:16,alignSelf:"center"}}>
 
         <Link href={"/auth/signUp"}>
-          <Text style={styles.footer}>I have't any account register?</Text>
+          <Text style={styles.footer}>I have not any account register?</Text>
         </Link>
         </View>
       </View>
